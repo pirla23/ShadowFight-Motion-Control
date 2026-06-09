@@ -1,0 +1,121 @@
+==========================================
+SHADOW FIGHT - HAND CONTROL SUMMARY
+==========================================
+
+✅ FIXED: Special moves now send keys only ONCE
+✅ SMART: Diagonal directions wait for attack
+✅ FAST: 0.5 second cooldown for responsive movement
+
+==========================================
+SIMPLE CONTROLS (Movement Only)
+==========================================
+
+LEFT HAND (Index Finger Position):
+
+UP        → W key → Jump
+DOWN      → S key → Crouch  
+LEFT      → A key → Move backward
+RIGHT     → D key → Move forward
+
+These ONLY send movement keys.
+Punch/Kick while moving = normal attack + movement
+
+==========================================
+SPECIAL MOVES (Diagonal + Attack)
+==========================================
+
+Diagonal directions DON'T move character.
+They WAIT for you to attack, then send special move.
+
+UP_RIGHT + PUNCH     → W+D+K (Jump forward punch)
+UP_RIGHT + KICK      → W+D+L (Jump forward kick)
+
+UP_LEFT + PUNCH      → W+A+K (Jump backward punch)
+UP_LEFT + KICK       → W+A+L (Jump backward kick)
+
+DOWN_RIGHT + PUNCH   → S+D+K (Slide forward punch)
+DOWN_RIGHT + KICK    → S+D+L (Slide forward kick)
+
+DOWN_LEFT + PUNCH    → S+A+K (Slide backward punch)
+DOWN_LEFT + KICK     → S+A+L (Slide backward kick)
+
+Total: 8 special moves
+
+==========================================
+HOW IT WORKS
+==========================================
+
+SCENARIO 1: Simple Movement
+  - Hold finger RIGHT
+  - Character walks forward (D key every 0.5s)
+  - Make FIST → Normal punch while walking
+
+SCENARIO 2: Special Move
+  - Hold finger UP_RIGHT (diagonal)
+  - System waits... (no movement yet)
+  - Terminal shows: "HOLD DIAGONAL: UP_RIGHT (waiting for attack)"
+  - Make FIST → Special move! (W+D+K together)
+  - Character does jump-forward-punch special
+
+SCENARIO 3: Standing Attack
+  - Keep finger CENTER
+  - Make FIST → Standing punch (K only)
+  - Make PALM → Standing kick (L only)
+
+==========================================
+TERMINAL OUTPUT
+==========================================
+
+→ MOVE: RIGHT → Keys: ['d']
+  (Walking forward)
+
+→ HOLD DIAGONAL: UP_RIGHT (waiting for attack)
+  (Ready for special move, waiting for punch/kick)
+
+⚡ SPECIAL: UP_RIGHT PUNCH → Keys: ['w', 'd', 'k']
+  (Special move executed!)
+
+✓ PUNCH (K)
+  (Normal standing punch)
+
+==========================================
+COOLDOWNS (Timing)
+==========================================
+
+Direction keys:  0.5 seconds (fast, responsive)
+Punch:          0.5 seconds (prevents spam)
+Kick:           0.5 seconds (prevents spam)
+
+==========================================
+QUICK START
+==========================================
+
+1. Run: python main.py
+2. Press 'C' to calibrate center position
+3. Open Shadow Fight, click the game window
+4. Try simple movements (UP/DOWN/LEFT/RIGHT)
+5. Try diagonal + punch for special moves!
+
+==========================================
+KEY DIFFERENCES
+==========================================
+
+OLD SYSTEM:
+- All directions sent keys immediately
+- Accidental special moves common
+- Less control
+
+NEW SMART SYSTEM:
+- Simple directions = Movement only
+- Diagonals wait for attack
+- No accidental moves
+- Full control
+
+==========================================
+READY TO PLAY!
+==========================================
+
+python main.py
+
+Move with 4 directions, attack with 8 special moves!
+Total control, zero accidents. 🎮🥋
